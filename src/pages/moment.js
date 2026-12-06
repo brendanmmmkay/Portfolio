@@ -199,7 +199,7 @@ export default function Bosch() {
 
                 <div className="px-4">
                     <div className="rounderMoment2">
-                        <MuxPlayerComponent className="" playbackId="XO6omvmtlqUNQCa28gtR01muUqkNe401VukzFMAcHi8fY" />
+                        <MuxPlayerComponent className="" playbackId="cyKsBTYgzF9JWIZYIyYqgvdo3SexcBINUgdADUAbsjk" aspectRatio="1100 / 720" />
                     </div>
                 </div>
 
@@ -380,7 +380,7 @@ export default function Bosch() {
 
                 <div className="px-4">
                     <div className="rounderMoment3">
-                        <MuxPlayerComponent className="" playbackId="U02mo00dYkyPxFoRZu2ZpdR6sPV9ijqgAZEnIav3sGIY00" />
+                        <MuxPlayerComponent className="" playbackId="U02mo00dYkyPxFoRZu2ZpdR6sPV9ijqgAZEnIav3sGIY00" aspectRatio="1280 / 612" />
                     </div>
                 </div>
 
@@ -544,7 +544,10 @@ export default function Bosch() {
 
 
 
-            <div className="pt-10 mt-10 bg-white w-full rounded-md">
+            {/* Joined to the sheet above (overlapping its rounded corners) so the blurred page
+                doesn't show through a gap; a hairline marks the start of the addendum. */}
+            <div className="relative -mt-2 pt-2 bg-white w-full rounded-md">
+                <div className="mx-4 mb-10 border-t border-stone-200" />
 
                 <div className='bg-hero-pattern2 bg-cover'>
                     <Paragraph

@@ -201,7 +201,9 @@
   max-width: 100%;
   margin: 0 auto;
   border-radius: 10px;
-  aspect-ratio: 9/10.5;
+  /* No fixed aspect-ratio: the box takes each video's own height. A fixed 9/10.5
+     cropped the bottom of portrait videos and left empty space under landscape ones. */
+  line-height: 0;
   display: block;
   overflow: hidden;
 }
@@ -267,6 +269,14 @@
   transition: transform 0.5s ease, margin-bottom 0.5s ease;
 }
 
+/* The hover zoom below pushes full-width video cards past the viewport edges.
+   Clip that horizontally so the page never gets a sideways scrollbar.
+   (clip, not hidden, so it doesn't create a scroll container or break sticky/fixed elements.) */
+html,
+body {
+  overflow-x: clip;
+}
+
 .zoomer:hover {
   transform: scale(1.05);
   margin-bottom: 20px; /* Adjust this value based on your layout */
@@ -322,4 +332,36 @@ span {
   100% {
     transform: translate(0, 0);
   }
+}
+/* Render the player as a block so there's no inline baseline gap under phone videos. */
+.rounderFlat mux-player {
+  display: block;
+}
+
+/* Fills a portrait box with a landscape video by centre-cropping it
+   (used for the In Search Of video on phones). */
+.cropToPortrait {
+  aspect-ratio: 1638 / 1930;
+}
+.cropToPortrait > a,
+.cropToPortrait > a > div,
+.cropToPortrait > div {
+  display: block;
+  height: 100%;
+}
+.cropToPortrait mux-player {
+  height: 100%;
+  --media-object-fit: cover;
+  --media-object-position: center;
+}
+
+/* Before a video's dimensions load, <mux-player> defaults to 150px tall, so desktop videos
+   started as a small strip inside their 16:9 box and then jumped to full size.
+   Give the player the box's shape from the first paint. */
+.rounder mux-player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  /* A video that isn't exactly 16:9 fills the box (trimming its edges) instead of showing black bars */
+  --media-object-fit: cover;
 }
