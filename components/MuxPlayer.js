@@ -13,35 +13,23 @@ const MuxPlayerComponent = ({ playbackId, aspectRatio, style, ...props }) => {
     const muxPlayerRef = useRef(null);
 
     useEffect(() => {
-        // Find the Mux player element
         const muxPlayer = muxPlayerRef.current;
+        if (!muxPlayer) return;
 
-        // Check if the Mux player element exists
-        if (muxPlayer) {
-            // Set the playback ID attribute
-            muxPlayer.setAttribute('playback-id', playbackId);
+        // Hide controls
+        muxPlayer.style.setProperty('--controls', 'none');
 
-            // Disable controls using CSS custom properties
-            muxPlayer.style.setProperty('--controls', 'none');
+        // Start at the highest rendition and never fall below 1080p, so clips
+        // don't open (or re-open on each loop) blurry while adaptive streaming ramps up.
+        muxPlayer.setAttribute('rendition-order', 'desc');
+        muxPlayer.setAttribute('min-resolution', '1080p');
+        muxPlayer.setAttribute('preload', 'auto');
 
-            // Mute the video
-            muxPlayer.setAttribute('muted', '');
-
-            // Enable autoplay
-            muxPlayer.setAttribute('autoplay', '');
-
-            // Enable looping
-            muxPlayer.setAttribute('loop', '');
-
-            // Start at the highest rendition and never fall below 1080p, so clips
-            // don't open (or re-open on each loop) blurry while adaptive streaming ramps up.
-            muxPlayer.setAttribute('rendition-order', 'desc');
-            muxPlayer.setAttribute('min-resolution', '1080p');
-            muxPlayer.setAttribute('preload', 'auto');
-
-            // Set border radius for the inner mux-player element
-            // muxPlayer.style.borderRadius = '8px';
-        }
+        // Set the video source last. iPhone Safari only autoplays a video that is already
+        // muted and inline when it loads, so muted/playsinline/autoplay (rendered on the
+        // element below) must be in place before the playback ID arrives.
+        muxPlayer.muted = true;
+        muxPlayer.setAttribute('playback-id', playbackId);
     }, [playbackId]);
 
     return (
@@ -49,6 +37,10 @@ const MuxPlayerComponent = ({ playbackId, aspectRatio, style, ...props }) => {
             <mux-player
                 ref={muxPlayerRef}
                 className="mux-player "
+                muted=""
+                playsinline=""
+                loop=""
+                autoplay="muted"
                 style={aspectRatio ? { width: '100%', aspectRatio, ...style } : style}
                 {...props}
             ></mux-player>
