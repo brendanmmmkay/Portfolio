@@ -110,7 +110,7 @@ export default function Aria() {
                     <div className="block md:hidden">
                             <div className="rounderFlat">
                                 <Link href="/aria">
-                                    <MuxPlayerComponent className="" playbackId="nGIXclfTrpmOqcFM019SlkeOTTHQJznmH3UAttTuxxOQ" />
+                                    <MuxPlayerComponent className="" playbackId="nGIXclfTrpmOqcFM019SlkeOTTHQJznmH3UAttTuxxOQ" aspectRatio="1080 / 1920" />
                                 </Link>
                             </div>
                         </div>
@@ -275,7 +275,10 @@ export default function Aria() {
 
 
 
-            <div className="pt-10 mt-10 bg-white w-full rounded-md pb-10">
+            {/* Joined to the sheet above (overlapping its rounded corners) so the blurred page
+                doesn't show through a gap; a hairline marks the start of the addendum. */}
+            <div className="relative -mt-2 pt-2 bg-white w-full rounded-md pb-10">
+                <div className="mx-4 mb-10 border-t border-stone-200" />
 
                 <div className='bg-hero-pattern2 bg-cover'>
                     <Paragraph

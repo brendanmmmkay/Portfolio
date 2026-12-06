@@ -198,7 +198,7 @@ export default function InSearchOf() {
 
         <div className="px-4 py-4">
           <div className="rounder">
-            <MuxPlayerComponent className="rounder" playbackId="W1tCvXEcikb01SJO0201MBpdgq17lCtKgU6VtprSweuWQ00" />
+            <MuxPlayerComponent className="rounder" playbackId="UlBWFVkro00UJ8QgJ02JfXjedSOwg7vx1ALYk0081KkpDs" />
           </div>
         </div>
 
@@ -442,7 +442,10 @@ export default function InSearchOf() {
 
 
 
-      <div className="pt-10 mt-10 bg-white w-full rounded-md">
+      {/* Joined to the sheet above (overlapping its rounded corners) so the blurred page
+          doesn't show through a gap; a hairline marks the start of the addendum. */}
+      <div className="relative -mt-2 pt-2 bg-white w-full rounded-md">
+          <div className="mx-4 mb-10 border-t border-stone-200" />
 
         <div className='bg-hero-pattern2 bg-cover'>
           <Paragraph

@@ -3,7 +3,11 @@ import React, { useState, useRef } from 'react';
 import Image from 'next/image'
 import Video from 'next-video';
 import getStarted from '/videos/get-started.mp4';
-import VideoComponent from '../../components/VideoComponent';
+import dynamic from 'next/dynamic';
+// Browser-only: next-video lazy-loads its player inside a Suspense boundary, and
+// VideoComponent's in-view state can update before that boundary hydrates, which
+// throws "This Suspense boundary received an update before it finished hydrating".
+const VideoComponent = dynamic(() => import('../../components/VideoComponent'), { ssr: false });
 // import { Inter } from 'next/font/google'
 import Head from 'next/head';
 import { motion } from "framer-motion";
@@ -66,6 +70,9 @@ import FadeInOnScrollBackground from '../../components/sunset.jsx';
 import TwilightFade from '../../components/twilight.jsx'
 import MaskedCursor from '../../components/MaskedCursor.jsx';
 import Aria from './aria.js';
+import Creator from './creator.js';
+import Tamber from './tamber.js';
+import FeaturedProject from '../../components/FeaturedProject.jsx';
 import TextBox from '../../components/TextBox.jsx';
 import Navbar from '../../components/Navbar';
 import TextRevealTW from '../../components/TextReveal.tsx';
@@ -173,12 +180,38 @@ export default function Home() {
                         <div>[FEATURED PROJECTS]</div>
                     </div>
 
+                    {/* Case-study copy not written yet; the pages still show the images and videos */}
+                    <FeaturedProject
+                        project={Creator}
+                        href="/creator"
+                        playbackId="El8cFbNySMyid1ggIlyd029cI5Zi2f8E02B9GFns6300028"
+                        mobilePlaybackId="TaIRmc2Izg2BhVsp2dY5tmJmM2JOKWZS4NhXT00fFkkc"
+                        mobileCrop
+                        title="CREATOR.CO"
+                        label="PRODUCT DESIGNER"
+                        context="AN END TO END AI INTERVENTION FOR CAMPAIGN CREATION, INFLUENCER MATCHING, AND OUTREACH."
+                        note="WRITE-UP COMING SOON"
+                    />
+
+                    <FeaturedProject
+                        project={Tamber}
+                        href="/tamber"
+                        playbackId="q01vwp00btYbCQ00huDhd982olWMw00wbm02300IqkQrPS00Zc"
+                        mobileCrop
+                        title="TAMBER"
+                        label="CONTRACT PRODUCT DESIGNER"
+                        context="PLAYFUL PRICE GATING AND A THEMATIC USER PROFILE."
+                        note="WRITE-UP COMING SOON"
+                    />
+
+                    <div className="pt-10"></div>
+
                     <div className=" gap-y-4 cursor-pointer">
 
 
                         <div className="hidden md:block  pt-5">
 
-                            <VideoZoom project={InSearchOf} playbackId="W1tCvXEcikb01SJO0201MBpdgq17lCtKgU6VtprSweuWQ00" />
+                            <VideoZoom project={InSearchOf} playbackId="UlBWFVkro00UJ8QgJ02JfXjedSOwg7vx1ALYk0081KkpDs" />
                             {/* <div className="rounder cursor-pointer hover:shadow-2xl transition-shadow duration-500">
                                 <MyModal Component={InSearchOf} className="px-0">
                                     <MuxPlayerComponent className="rounder" playbackId="W1tCvXEcikb01SJO0201MBpdgq17lCtKgU6VtprSweuWQ00" />
@@ -188,9 +221,10 @@ export default function Home() {
                         </div>
 
                         <div className="contents md:hidden  pt-2">
-                            <div className="rounderFlat">
+                            {/* New landscape video, centre-cropped to the old portrait video's shape (1638x1930) */}
+                            <div className="rounderFlat cropToPortrait">
                                 <Link href="/insearchof">
-                                    <MuxPlayerComponent className="" playbackId="019702D00dSt00J82rNhLOnHZQxx9MVCyAZHJgCvXyjz3R8" />
+                                    <MuxPlayerComponent className="" playbackId="UlBWFVkro00UJ8QgJ02JfXjedSOwg7vx1ALYk0081KkpDs" />
                                 </Link>
                             </div>
                         </div>
@@ -232,7 +266,7 @@ export default function Home() {
 
                     <div className="hidden md:block col-span-3 pt-10">
 
-                        <VideoZoom project={Moment} playbackId="jQINbX00JYpZpPZLn3ED8VmoMcxQ741a5GOAfR6DITGw" />
+                        <VideoZoom project={Moment} playbackId="cyKsBTYgzF9JWIZYIyYqgvdo3SexcBINUgdADUAbsjk" />
                         {/* <div className="rounder hover:shadow-2xl transition-shadow duration-500">
     <MyModal Component={Moment} className="px-0">
         <MuxPlayerComponent className="rounder" playbackId="jQINbX00JYpZpPZLn3ED8VmoMcxQ741a5GOAfR6DITGw" />
@@ -241,10 +275,11 @@ export default function Home() {
                     </div>
 
 
-                    <div className="rounderFlat contents md:hidden col-span-3 pt-10 ">
-                        <div style={{ borderRadius: '8px', overflow: 'hidden' }}>
+                    <div className="contents md:hidden col-span-3 pt-10 ">
+                        {/* Same video as desktop, centre-cropped to portrait like In Search Of */}
+                        <div className="rounderFlat cropToPortrait">
                             <Link href="/moment">
-                                <MuxPlayerComponent className="" playbackId="zlM8Mryy00bGsUzAFj6OrGcOgH5uNbbbNHQStMtGiaIY" />
+                                <MuxPlayerComponent className="" playbackId="cyKsBTYgzF9JWIZYIyYqgvdo3SexcBINUgdADUAbsjk" />
                             </Link>
                         </div>
                     </div>
@@ -311,7 +346,7 @@ export default function Home() {
                     </div>
 
                     <div className="contents md:hidden col-span-3 pt-10">
-                        <div className="rounderFlat">
+                        <div className="rounderFlat cropToPortrait">
                             <Link href="/aria">
                                 <MuxPlayerComponent className="" playbackId="nGIXclfTrpmOqcFM019SlkeOTTHQJznmH3UAttTuxxOQ" />
                             </Link>
