@@ -183,6 +183,7 @@ export default function Home() {
                     {/* Case-study copy not written yet; the pages still show the images and videos */}
                     <FeaturedProject
                         project={Creator}
+                        first
                         href="/creator"
                         playbackId="El8cFbNySMyid1ggIlyd029cI5Zi2f8E02B9GFns6300028"
                         mobilePlaybackId="TaIRmc2Izg2BhVsp2dY5tmJmM2JOKWZS4NhXT00fFkkc"
