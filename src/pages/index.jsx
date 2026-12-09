@@ -168,10 +168,10 @@ export default function Home() {
                     </div>
 
 
-                    <div className="block md:hidden pt-60">
+                    <div className="block md:hidden pt-40">
                         <h2 className="text-stone-800 text-xxs font-SFpro pt-2">HELLO!</h2>
                         <div className="gap-2 md:max-w-2xl">
-                            <div className="text-xxs font-SFpro text-stone-400 pt-2">MY CRAFT IS DEFINED BY MY APPROACH; METICULOUSLY DETAILED, SOCIALLY CONSCIOUS, AND VALUE BASED. I ENJOY WEAVING PUNCHY AND POWERFUL VISUAL LANGUAGE TOWARD ELEGANT AND THOUGHTFUL EXPERIENCES.</div>
+                            <div className="text-xxs font-SFpro text-stone-400 pt-2">MY CRAFT IS DEFINED BY MY APPROACH; METICULOUSLY DETAILED, SOCIALLY CONSCIOUS, AND VALUE BASED.</div>
                             <div className="text-xxs font-SFpro text-stone-400 pt-2">I CARRY MY PASSION FOR PROBLEM SOLVING ACROSS INDUSTRIES AND DISCIPLINES, UNDERSTANDING THAT CREATING VALUE FOR PEOPLE IS THE PURPOSE OF DESIGN.</div>
                         </div>
                     </div>
