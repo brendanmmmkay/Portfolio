@@ -16,8 +16,9 @@ function Placeholder() {
 
 // Big video card + caption row on the homepage, matching the In Search Of / Moment / Aria features.
 // Desktop opens the case study in the modal; mobile links to the page.
+// first: the top card on the page; on phones it sits closer to the [FEATURED PROJECTS] label.
 // note: optional small grey line under the role (e.g. "WRITE-UP COMING SOON").
-export default function FeaturedProject({ project, href, playbackId, mobilePlaybackId, mobileAspect, mobileCrop, title, label, context, note }) {
+export default function FeaturedProject({ project, href, playbackId, mobilePlaybackId, mobileAspect, mobileCrop, title, label, context, note, first }) {
     const mobileId = mobilePlaybackId || playbackId;
     return (
         <>
@@ -33,7 +34,7 @@ export default function FeaturedProject({ project, href, playbackId, mobilePlayb
                 )}
             </div>
 
-            <div className="contents md:hidden col-span-3 pt-10">
+            <div className={`contents md:hidden col-span-3 ${first ? "pt-4" : "pt-10"}`}>
                 {/* mobileCrop centre-crops a landscape video to the portrait .cropToPortrait box */}
                 <div className={mobileCrop ? "rounderFlat cropToPortrait" : "rounderFlat"}>
                     <Link href={href}>
